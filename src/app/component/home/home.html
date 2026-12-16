@@ -1244,17 +1244,18 @@
       <div class="work-heading-content">
         <span class="work-eyebrow">
           <span class="work-eyebrow-dot"></span>
-          OUR WORKING APPROACH
+          HOW WE WORK
         </span>
 
         <h2>
-          From enquiry to
-          <span>the right solution.</span>
+          From product enquiry to
+          <span>reliable supply.</span>
         </h2>
 
         <p>
-          A clear and collaborative approach to understanding your industrial requirements and
-          identifying suitable product solutions.
+          At GNK Infra, we follow a straightforward approach to understand your product
+          requirements, share relevant product information and support your industrial
+          instrumentation enquiries.
         </p>
       </div>
     </div>
@@ -1289,17 +1290,16 @@
         </div>
 
         <div class="work-step-content">
-          <span class="work-step-label"> FIRST CONTACT </span>
+          <span class="work-step-label">FIRST CONTACT</span>
 
-          <h3>Understand Your Requirements</h3>
+          <h3>Share Your Product Requirement</h3>
 
           <p>
-            Tell us about your industrial application, operating requirements and the products you
-            are looking for.
+            Tell us which industrial instruments you are looking for, whether flow meters, pressure
+            and temperature sensors, level transmitters, liquid analysers or SDT solutions.
           </p>
 
           <div class="work-step-footer">
-            <span>01</span>
             <span>ENQUIRY</span>
           </div>
         </div>
@@ -1330,18 +1330,17 @@
         </div>
 
         <div class="work-step-content">
-          <span class="work-step-label"> APPLICATION REVIEW </span>
+          <span class="work-step-label">REQUIREMENT REVIEW</span>
 
-          <h3>Review the Application</h3>
+          <h3>Understand Your Specifications</h3>
 
           <p>
-            We review the available application details to understand the process conditions and
-            relevant product specifications.
+            We review your required product type, application details, technical specifications and
+            other relevant requirements to understand what you are looking for.
           </p>
 
           <div class="work-step-footer">
-            <span>02</span>
-            <span>ASSESSMENT</span>
+            <span>REVIEW</span>
           </div>
         </div>
       </article>
@@ -1371,18 +1370,17 @@
         </div>
 
         <div class="work-step-content">
-          <span class="work-step-label"> PRODUCT SELECTION </span>
+          <span class="work-step-label">PRODUCT SELECTION</span>
 
-          <h3>Recommend Suitable Solutions</h3>
+          <h3>Explore Suitable Products</h3>
 
           <p>
-            We help identify suitable instruments, equipment and components based on your stated
-            requirements.
+            We help you explore relevant products, specifications and available options from our
+            industrial instrumentation product portfolio based on your requirements.
           </p>
 
           <div class="work-step-footer">
-            <span>03</span>
-            <span>RECOMMENDATION</span>
+            <span>PRODUCT DETAILS</span>
           </div>
         </div>
       </article>
@@ -1417,21 +1415,130 @@
         </div>
 
         <div class="work-step-content">
-          <span class="work-step-label"> CUSTOMER SUPPORT </span>
+          <span class="work-step-label">QUOTATION & SUPPLY</span>
 
-          <h3>Support Your Next Step</h3>
+          <h3>Quotation & Customer Support</h3>
 
           <p>
-            Connect with our team for product enquiries, further clarification and the next steps in
-            your selection process.
+            Receive product availability and quotation details. Our team will assist with your order
+            enquiries and coordinate the next steps for product supply.
           </p>
 
           <div class="work-step-footer">
-            <span>04</span>
-            <span>FOLLOW-UP</span>
+            <span>SUPPLY SUPPORT</span>
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="brand-partners" id="brand-partners">
+  <div class="brand-shell">
+    <!-- BACKGROUND PARALLAX ELEMENTS -->
+    <div class="brand-ambient brand-ambient--one"></div>
+    <div class="brand-ambient brand-ambient--two"></div>
+
+    <!-- SECTION HEADER -->
+    <div class="brand-header" data-brand-reveal>
+      <div class="brand-heading-content">
+        <span class="brand-eyebrow">
+          <span class="brand-eyebrow-dot"></span>
+          OUR BRAND PARTNERS
+        </span>
+
+        <h2>
+          Trusted brands for
+          <span>industrial and infrastructure sectors.</span>
+        </h2>
+
+        <p>
+          Explore selected brand and organisation logos connected with industrial, construction,
+          infrastructure and utility sectors. Contact GNK Infra for brand-specific product
+          information and supply enquiries.
+        </p>
+      </div>
+
+      <a routerLink="/contact" class="brand-header-link">
+        Enquire with our team
+
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M5 12H19M12 5L19 12L12 19"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- 3D LOGO SHOWCASE -->
+    <div class="brand-showcase" data-brand-reveal>
+
+
+      <!-- FIRST MOVING ROW -->
+      <div class="brand-marquee-viewport">
+        <!-- SECOND MOVING ROW -->
+        <div class="brand-marquee-row brand-marquee-row--reverse" aria-hidden="true">
+          <div class="brand-marquee-track">
+            @for (partner of brandMarqueeLogos; track partner.id) {
+              <div class="brand-logo-tile">
+                <div class="brand-logo-inner">
+                  <img [src]="partner.logo" alt="" loading="lazy" />
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-showcase-bottom">
+        <span>INDUSTRIAL</span>
+        <span class="brand-bottom-separator"></span>
+        <span>INFRASTRUCTURE</span>
+        <span class="brand-bottom-separator"></span>
+        <span>UTILITIES</span>
+      </div>
+    </div>
+
+    <!-- TECHNOLOGY PORTFOLIO -->
+    <div class="brand-technology-strip" data-brand-reveal>
+      <div class="brand-technology-heading">
+        <span class="brand-technology-dot"></span>
+        GNK INFRA PRODUCT CATEGORIES
+      </div>
+
+      <div class="brand-technology-items">
+        <span>Flow Measurement</span>
+        <span>Seamless Data Transfer</span>
+        <span>Pressure & Temperature</span>
+        <span>Level Measurement</span>
+        <span>Liquid Analysis</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div class="brand-bottom" data-brand-reveal>
+      <div class="brand-bottom-content">
+        <span>LOOKING FOR A BRAND OR INDUSTRIAL PRODUCT?</span>
+        <h3>Tell us what you are looking for.</h3>
+      </div>
+
+      <a routerLink="/contact" class="brand-bottom-btn">
+        Contact GNK Infra
+
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M5 12H19M12 5L19 12L12 19"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
     </div>
   </div>
 </section>

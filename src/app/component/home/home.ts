@@ -44,6 +44,14 @@ interface CategoryProduct {
   imageFailed?: boolean;
 }
 
+interface BrandPartner {
+  id: string;
+  name: string;
+  logo: string;
+  initials: string;
+  logoFailed?: boolean;
+}
+
 // AOS singleton flag.
 let aosInitialized = false;
 
@@ -80,6 +88,9 @@ export class Home {
 
   private animeCleanup: (() => void) | null = null;
 
+  // Brand section scroll, parallax and pointer-listener cleanup.
+  private brandMotionCleanup: (() => void) | null = null;
+
   // ========================================================
   // ICONS
   // ========================================================
@@ -87,6 +98,130 @@ export class Home {
   readonly faArrowRight = faArrowRight;
   readonly faGaugeHigh = faGaugeHigh;
   readonly faHeadset = faHeadset;
+
+  readonly brandPartners: BrandPartner[] = [
+    {
+      id: 'jaypee',
+      name: 'Jaypee Group',
+      logo: '/brand-logos/logo-01.webp',
+      initials: 'JG',
+    },
+    {
+      id: 'kajaria',
+      name: 'Kajaria',
+      logo: '/brand-logos/logo-02.webp',
+      initials: 'K',
+    },
+    {
+      id: 'kei',
+      name: 'KEI Wires and Cables',
+      logo: '/brand-logos/logo-03.webp',
+      initials: 'KEI',
+    },
+    {
+      id: 'logo-04',
+      name: 'L&T',
+      logo: '/brand-logos/logo-04.webp',
+      initials: '04',
+    },
+    {
+      id: 'mahindra-powerol',
+      name: 'Mahindra Powerol',
+      logo: '/brand-logos/logo-05.webp',
+      initials: 'MP',
+    },
+    {
+      id: 'topcem',
+      name: 'Topcem',
+      logo: '/brand-logos/logo-06.webp',
+      initials: 'TC',
+    },
+    {
+      id: 'nsic',
+      name: 'NSIC',
+      logo: '/brand-logos/logo-07.webp',
+      initials: 'NSIC',
+    },
+    {
+      id: 'ooms',
+      name: 'Ooms',
+      logo: '/brand-logos/logo-08.webp',
+      initials: 'O',
+    },
+    {
+      id: 'logo-09',
+      name: 'Brand logo 09',
+      logo: '/brand-logos/logo-09.webp',
+      initials: '09',
+    },
+    {
+      id: 'sintex',
+      name: 'Sintex',
+      logo: '/brand-logos/logo-10.webp',
+      initials: 'S',
+    },
+    {
+      id: 'uflex',
+      name: 'UFlex',
+      logo: '/brand-logos/logo-11.webp',
+      initials: 'UF',
+    },
+    {
+      id: 'logo-12',
+      name: 'Brand logo 12',
+      logo: '/brand-logos/logo-12.webp',
+      initials: '12',
+    },
+    {
+      id: 'shree-cement-limited',
+      name: 'Shree Cement Limited',
+      logo: '/brand-logos/logo-13.webp',
+      initials: 'SC',
+    },
+    {
+      id: 'phed-rajasthan',
+      name: 'PHED Rajasthan',
+      logo: '/brand-logos/logo-14.webp',
+      initials: 'PHED',
+    },
+    {
+      id: 'noida-development-authority',
+      name: 'Noida Development Authority',
+      logo: '/brand-logos/logo-15.webp',
+      initials: 'NDA',
+    },
+    {
+      id: 'shree-cement',
+      name: 'Shree Cement',
+      logo: '/brand-logos/logo-16.webp',
+      initials: 'SC',
+    },
+    {
+      id: 'logo-17',
+      name: 'Organisation logo 17',
+      logo: '/brand-logos/logo-17.webp',
+      initials: '17',
+    },
+    {
+      id: 'blue-star',
+      name: 'Blue Star',
+      logo: '/brand-logos/logo-18.webp',
+      initials: 'BS',
+    },
+  ];
+
+  // Duplicate the logo sequence for seamless marquee animation.
+  readonly brandMarqueeLogos: BrandPartner[] = [
+    ...this.brandPartners,
+    ...this.brandPartners.map((partner) => ({
+      ...partner,
+      id: `${partner.id}-repeat`,
+    })),
+  ];
+
+  onBrandLogoError(partner: BrandPartner): void {
+    partner.logoFailed = true;
+  }
 
   // ========================================================
   // PRODUCT CATEGORY DATA
@@ -445,6 +580,9 @@ export class Home {
       this.gsapContext?.revert();
       this.gsapContext = null;
 
+      this.brandMotionCleanup?.();
+      this.brandMotionCleanup = null;
+
       this.lenisCleanup?.();
       this.lenisCleanup = null;
 
@@ -460,12 +598,209 @@ export class Home {
   // MASTER INITIALIZATION
   // ========================================================
 
+  private initializeBrandMotion(root: HTMLElement, reducedMotion: boolean): void {
+    // Clear an earlier instance before attaching listeners again.
+    this.brandMotionCleanup?.();
+    this.brandMotionCleanup = null;
+
+    const section = root.querySelector('#brand-partners') as HTMLElement | null;
+
+    if (!section) {
+      console.info('GNK Infra: Brand section not found; brand motion skipped.');
+      return;
+    }
+
+    const revealElements = Array.from(
+      section.querySelectorAll('[data-brand-reveal]'),
+    ) as HTMLElement[];
+
+    const logoTiles = Array.from(section.querySelectorAll('.brand-logo-tile')) as HTMLElement[];
+
+    // Respect the operating system's reduced-motion preference.
+    // Keep all content visible, but do not attach continuous movement or 3D effects.
+    if (reducedMotion) {
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+      section.classList.remove('is-motion-ready');
+      section.style.removeProperty('--brand-parallax-y');
+
+      logoTiles.forEach((tile) => {
+        tile.style.setProperty('--scroll-y', '0px');
+        tile.style.setProperty('--tilt-x', '0deg');
+        tile.style.setProperty('--tilt-y', '0deg');
+      });
+
+      console.info('GNK Infra: Brand motion skipped (reduced motion preference).');
+      return;
+    }
+
+    // Enable reveal styles only after the browser-side setup is ready.
+    section.classList.add('is-motion-ready');
+
+    // --------------------------------------------------------
+    // SCROLL REVEAL
+    // --------------------------------------------------------
+
+    let revealObserver: IntersectionObserver | null = null;
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              (entry.target as HTMLElement).classList.add('is-visible');
+              revealObserver?.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.05,
+          rootMargin: '0px 0px -35px 0px',
+        },
+      );
+
+      revealElements.forEach((element) => revealObserver?.observe(element));
+    } else {
+      // Fallback for browsers without IntersectionObserver.
+      revealElements.forEach((element) => element.classList.add('is-visible'));
+    }
+
+    // --------------------------------------------------------
+    // 3D POINTER TILT
+    // --------------------------------------------------------
+
+    const pointerBindings: Array<{
+      element: HTMLElement;
+      move: (event: PointerEvent) => void;
+      leave: () => void;
+    }> = [];
+
+    logoTiles.forEach((tile) => {
+      const onPointerMove = (event: PointerEvent): void => {
+        // The 3D tilt is intended for mouse/trackpad, not touch input.
+        if (event.pointerType === 'touch') return;
+
+        const rect = tile.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const pointerX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const pointerY = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+
+        const rotateX = (0.5 - pointerY) * 12;
+        const rotateY = (pointerX - 0.5) * 16;
+
+        tile.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+        tile.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+        tile.style.setProperty('--shine-x', `${(pointerX * 100).toFixed(1)}%`);
+        tile.style.setProperty('--shine-y', `${(pointerY * 100).toFixed(1)}%`);
+      };
+
+      const onPointerLeave = (): void => {
+        tile.style.setProperty('--tilt-x', '0deg');
+        tile.style.setProperty('--tilt-y', '0deg');
+        tile.style.setProperty('--shine-x', '50%');
+        tile.style.setProperty('--shine-y', '50%');
+      };
+
+      tile.addEventListener('pointermove', onPointerMove, { passive: true });
+      tile.addEventListener('pointerleave', onPointerLeave);
+
+      pointerBindings.push({
+        element: tile,
+        move: onPointerMove,
+        leave: onPointerLeave,
+      });
+    });
+
+    // --------------------------------------------------------
+    // SCROLL PARALLAX
+    // --------------------------------------------------------
+
+    let scrollFrame = 0;
+
+    const updateParallax = (): void => {
+      scrollFrame = 0;
+
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = Math.max(window.innerHeight, 1);
+
+      // Progress runs from 0 as the section enters to 1 as it leaves.
+      const rawProgress = (viewportHeight - rect.top) / (viewportHeight + Math.max(rect.height, 1));
+
+      const progress = Math.max(0, Math.min(1, rawProgress));
+      const phase = (progress - 0.5) * 2;
+
+      // Background circles move at a slower depth.
+      const ambientY = phase * -38;
+      section.style.setProperty('--brand-parallax-y', `${ambientY.toFixed(2)}px`);
+
+      // Individual logo tiles move by slightly different amounts to create depth.
+      logoTiles.forEach((tile, index) => {
+        const direction = index % 2 === 0 ? 1 : -1;
+        const depth = 7 + (index % 5) * 2.5;
+        const tileY = phase * depth * direction;
+
+        tile.style.setProperty('--scroll-y', `${tileY.toFixed(2)}px`);
+      });
+    };
+
+    const onScrollOrResize = (): void => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(updateParallax);
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    // Set initial positions immediately after the section is rendered.
+    updateParallax();
+
+    // --------------------------------------------------------
+    // CLEANUP
+    // --------------------------------------------------------
+
+    this.brandMotionCleanup = (): void => {
+      revealObserver?.disconnect();
+
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+
+      if (scrollFrame) {
+        window.cancelAnimationFrame(scrollFrame);
+        scrollFrame = 0;
+      }
+
+      pointerBindings.forEach((binding) => {
+        binding.element.removeEventListener('pointermove', binding.move);
+        binding.element.removeEventListener('pointerleave', binding.leave);
+
+        binding.element.style.setProperty('--tilt-x', '0deg');
+        binding.element.style.setProperty('--tilt-y', '0deg');
+        binding.element.style.setProperty('--scroll-y', '0px');
+        binding.element.style.setProperty('--shine-x', '50%');
+        binding.element.style.setProperty('--shine-y', '50%');
+      });
+
+      section.classList.remove('is-motion-ready');
+      section.style.removeProperty('--brand-parallax-y');
+
+      this.brandMotionCleanup = null;
+    };
+
+    console.info(
+      `GNK Infra: Brand motion initialized (${revealElements.length} reveal elements, ${logoTiles.length} logo tiles).`,
+    );
+  }
+
   private async initializeAnimations(): Promise<void> {
     if (this.destroyed) return;
 
     const root = this.host.nativeElement;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Initialize the brand logo reveal, 3D hover tilt and scroll parallax.
+    // This method runs from afterNextRender, so browser APIs are SSR-safe here.
+    this.initializeBrandMotion(root, reducedMotion);
 
     const animations: Array<[string, () => Promise<void>]> = [
       ['GSAP', () => this.initializeGSAP(root, reducedMotion)],
