@@ -1,0 +1,1437 @@
+<!-- ==========================================================
+     GNK INFRA | LIGHT NEUMORPHIC INDUSTRIAL HERO
+     Angular + GSAP + AOS + Lenis + Three.js + Anime.js
+========================================================== -->
+
+<section class="industrial-hero" aria-labelledby="hero-title">
+  <!-- BACKGROUND ATMOSPHERE -->
+  <div class="hero-atmosphere" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-glow hero-glow--one"></div>
+    <div class="hero-glow hero-glow--two"></div>
+    <span class="hero-orbit hero-orbit--one"></span>
+    <span class="hero-orbit hero-orbit--two"></span>
+  </div>
+
+  <div class="hero-shell">
+    <div class="hero-layout">
+      <!-- LEFT CONTENT -->
+      <div class="hero-content">
+        <!-- EYEBROW -->
+        <div class="hero-kicker">
+          <span class="kicker-pulse"></span>
+          <span>INDUSTRIAL PRODUCTS & INSTRUMENTATION</span>
+        </div>
+
+        <!-- HEADING -->
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-title__line"> Reliable </span>
+
+          <span class="hero-title__line hero-title__accent"> instruments. </span>
+
+          <span class="hero-title__line hero-title__muted"> Smarter </span>
+
+          <span class="hero-title__line hero-title__outline"> industries. </span>
+        </h1>
+
+        <!-- DESCRIPTION -->
+        <p class="hero-description">
+          Explore a comprehensive range of industrial flow meters, pressure and temperature
+          instruments, level transmitters, liquid analysers and data transfer solutions. Find the
+          right products for your process requirements with GNK Infra.
+        </p>
+
+        <!-- CTA BUTTONS -->
+        <div class="hero-actions">
+          <a routerLink="/products" class="hero-button hero-button--primary">
+            <span>Explore products</span>
+
+            <span class="hero-button__icon">
+              <fa-icon [icon]="faArrowRight"></fa-icon>
+            </span>
+          </a>
+
+          <a routerLink="/contact" class="hero-button hero-button--secondary">
+            <span class="hero-contact-icon">
+              <fa-icon [icon]="faHeadset"></fa-icon>
+            </span>
+
+            <span>Request an enquiry</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT PRODUCT SHOWCASE -->
+      <div class="hero-showcase">
+        <!-- SHOWCASE LIGHTING -->
+        <div class="showcase-background" aria-hidden="true">
+          <canvas class="hero-particle-canvas"></canvas>
+
+          <div class="showcase-grid"></div>
+
+          <span class="showcase-orbit showcase-orbit--outer"></span>
+          <span class="showcase-orbit showcase-orbit--inner"></span>
+
+          <span class="showcase-orbit-dot"></span>
+
+          <span class="showcase-cross showcase-cross--one">+</span>
+          <span class="showcase-cross showcase-cross--two">+</span>
+        </div>
+
+        <!-- SHOWCASE HEADER -->
+        <div class="showcase-header">
+          <div class="showcase-brand"></div>
+
+          <div class="showcase-live">
+            <span class="live-dot"></span>
+            PRODUCT SPOTLIGHT
+          </div>
+        </div>
+
+        <!-- PRODUCT DISPLAY -->
+        <div class="showcase-main">
+          <div class="showcase-label">
+            <span>FEATURED INSTRUMENT</span>
+            <span class="showcase-label-line"></span>
+          </div>
+
+          <div class="product-display">
+            <div class="product-display__top"></div>
+
+            @if (!productImageFailed) {
+              <img
+                class="hero-product-image"
+                src="/flowmeter/Blue%20Electromagnetic%20Flow%20Meter.png"
+                alt="Electromagnetic flow meter for industrial flow measurement"
+                width="850"
+                height="800"
+                loading="eager"
+                fetchpriority="high"
+                (error)="onProductImageError()"
+              />
+            } @else {
+              <div class="product-image-fallback">
+                <span>
+                  <fa-icon [icon]="faGaugeHigh"></fa-icon>
+                </span>
+
+                <strong>Flow Measurement</strong>
+
+                <small>Electromagnetic Flow Meter</small>
+              </div>
+            }
+
+            <div class="product-display__bottom">
+              <span>PRODUCT CATEGORY</span>
+
+              <strong>Electromagnetic Flow Meter (EMF)</strong>
+            </div>
+          </div>
+
+          <!-- FLOATING PRODUCT CARD -->
+          <div class="floating-spec-card">
+            <span class="spec-icon">
+              <fa-icon [icon]="faGaugeHigh"></fa-icon>
+            </span>
+
+            <span class="spec-copy">
+              <small>FLOW MEASUREMENT</small>
+
+              <strong>Electromagnetic Flow Meter</strong>
+
+              <span>Industrial flow instrumentation</span>
+            </span>
+
+            <span class="spec-status"></span>
+          </div>
+        </div>
+
+        <!-- SHOWCASE FOOTER -->
+        <div class="showcase-footer">
+          <span>MEASUREMENT</span>
+
+          <span class="footer-divider"></span>
+
+          <span>INSTRUMENTATION</span>
+
+          <span class="footer-divider"></span>
+
+          <span>INDUSTRIAL SOLUTIONS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT QUICK LINKS -->
+    <div class="quick-links-container">
+      <nav class="quick-links-bar" aria-label="Industrial product categories">
+        <!-- LEFT LABEL -->
+        <div class="quick-links-heading">
+          <span class="quick-heading-dot"></span>
+
+          <span>OUR PRODUCT RANGE</span>
+        </div>
+
+        <!-- 01 FLOW MEASUREMENT -->
+        <a class="quick-link-item" routerLink="/products" fragment="flow-measurement">
+          <span class="quick-link-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="12" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M8 19a8 8 0 0 1 16 0"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path d="M16 16l6-6" stroke="#3195b1" stroke-width="2" stroke-linecap="round" />
+              <circle cx="16" cy="16" r="2" fill="#3195b1" />
+              <path d="M12 23h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </span>
+
+          <span class="quick-link-text"> Flow Measurement </span>
+        </a>
+
+        <!-- 02 SEAMLESS DATA TRANSFER -->
+        <a class="quick-link-item" routerLink="/products" fragment="seamless-data-transfer">
+          <span class="quick-link-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect
+                x="4"
+                y="7"
+                width="10"
+                height="8"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+              <rect
+                x="18"
+                y="17"
+                width="10"
+                height="8"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="1.6"
+              />
+              <path
+                d="M14 11h5a4 4 0 0 1 4 4v2"
+                stroke="#3195b1"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M20 14l3 3 3-3"
+                stroke="#3195b1"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M18 21h-5a4 4 0 0 1-4-4v-2"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+
+          <span class="quick-link-text"> Data Transfer </span>
+        </a>
+
+        <!-- 03 PRESSURE & TEMPERATURE -->
+        <a class="quick-link-item" routerLink="/products" fragment="pressure-temperature">
+          <span class="quick-link-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M13 5a3 3 0 0 1 6 0v13a6 6 0 1 1-6 0V5Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path d="M16 12v11" stroke="#3195b1" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="16" cy="24" r="3" fill="#3195b1" />
+            </svg>
+          </span>
+
+          <span class="quick-link-text"> Pressure & Temperature </span>
+        </a>
+
+        <!-- 04 LEVEL MEASUREMENT -->
+        <a class="quick-link-item" routerLink="/products" fragment="level-measurement">
+          <span class="quick-link-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M7 5v22h18V5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 19c2-2 4 2 7 0s5 2 7 0"
+                stroke="#3195b1"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16 5v10m-4-4 4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+
+          <span class="quick-link-text"> Level Measurement </span>
+        </a>
+
+        <!-- 05 LIQUID ANALYSIS -->
+        <a class="quick-link-item" routerLink="/products" fragment="liquid-analysis">
+          <span class="quick-link-icon">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path
+                d="M16 4C16 4 7 15 7 21a9 9 0 0 0 18 0c0-6-9-17-9-17Z"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M12 21c0 2.3 1.4 4 3.5 4.8"
+                stroke="#3195b1"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+
+          <span class="quick-link-text"> Liquid Analysis </span>
+        </a>
+
+        <!-- VIEW ALL PRODUCTS -->
+        <a class="quick-links--view-all" routerLink="/products">
+          <span>VIEW ALL PRODUCTS</span>
+
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M4 12h15M13 5l7 7-7 7"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION 04: FEATURED PRODUCTS
+====================================================== -->
+
+<!-- =====================================================
+     SECTION 04: FEATURED PRODUCTS
+====================================================== -->
+
+<section class="featured-products" id="featured-products">
+  <div class="featured-shell">
+    <!-- SECTION HEADING -->
+    <div class="featured-heading">
+      <div class="featured-heading-content">
+        <span class="featured-eyebrow">
+          <span class="featured-eyebrow-dot"></span>
+          OUR PRODUCT RANGE
+        </span>
+
+        <h2>
+          Explore our range of
+          <span>industrial instruments.</span>
+        </h2>
+
+        <p>
+          GNK Infra supplies reliable industrial instrumentation solutions for measurement,
+          monitoring and process control applications.
+        </p>
+      </div>
+
+      <a routerLink="/products" class="featured-view-all">
+        Explore product range
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M5 12H19M12 5L19 12L12 19"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="featured-grid">
+      <!-- PRODUCT 01 -->
+      <article class="featured-card">
+        <div class="featured-image-area">
+          <span class="featured-product-tag">FLOW MEASUREMENT</span>
+          <span class="featured-product-number">01</span>
+
+          <img
+            src="/product-image/Blue Electromagnetic Flow Meter.png"
+            alt="Industrial flow meter"
+            loading="lazy"
+          />
+
+          <span class="featured-image-caption">FLOW MONITORING</span>
+        </div>
+
+        <div class="featured-card-content">
+          <div class="featured-card-category">INDUSTRIAL INSTRUMENTATION</div>
+          <h3>Flow Meter</h3>
+
+          <p>
+            Industrial flow measurement solutions for monitoring liquid flow across a wide range of
+            applications.
+          </p>
+
+          <a routerLink="/products" fragment="flow-measurement" class="featured-product-link">
+            <span>Explore products</span>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- PRODUCT 02 -->
+      <article class="featured-card">
+        <div class="featured-image-area">
+          <span class="featured-product-tag">PROCESS INSTRUMENTATION</span>
+          <span class="featured-product-number">02</span>
+
+          <img
+            src="/product-image/Stainless Pressure Gauge and Temperature Probe.png"
+            alt="Pressure and temperature sensor"
+            loading="lazy"
+          />
+
+          <span class="featured-image-caption">PROCESS MONITORING</span>
+        </div>
+
+        <div class="featured-card-content">
+          <div class="featured-card-category">INDUSTRIAL INSTRUMENTATION</div>
+          <h3>Pressure & Temperature Sensor</h3>
+
+          <p>
+            Pressure and temperature measurement instruments for industrial process monitoring and
+            control.
+          </p>
+
+          <a routerLink="/products" fragment="pressure-temperature" class="featured-product-link">
+            <span>Explore products</span>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- PRODUCT 03 -->
+      <article class="featured-card">
+        <div class="featured-image-area">
+          <span class="featured-product-tag">LEVEL MEASUREMENT</span>
+          <span class="featured-product-number">03</span>
+
+          <img
+            src="/product-image/Level Transmitter.png"
+            alt="Industrial level transmitter"
+            loading="lazy"
+          />
+
+          <span class="featured-image-caption">LEVEL MONITORING</span>
+        </div>
+
+        <div class="featured-card-content">
+          <div class="featured-card-category">INDUSTRIAL INSTRUMENTATION</div>
+          <h3>Level Transmitter</h3>
+
+          <p>
+            Industrial level measurement instruments for monitoring liquid levels in tanks, vessels
+            and process systems.
+          </p>
+
+          <a routerLink="/products" fragment="level-measurement" class="featured-product-link">
+            <span>Explore products</span>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- PRODUCT 04 -->
+      <article class="featured-card">
+        <div class="featured-image-area">
+          <span class="featured-product-tag">LIQUID ANALYSIS</span>
+          <span class="featured-product-number">04</span>
+
+          <img
+            src="/product-image/Liquid Analyser.png"
+            alt="Industrial liquid analyser"
+            loading="lazy"
+          />
+
+          <span class="featured-image-caption">LIQUID QUALITY MONITORING</span>
+        </div>
+
+        <div class="featured-card-content">
+          <div class="featured-card-category">INDUSTRIAL INSTRUMENTATION</div>
+          <h3>Liquid Analyzer</h3>
+
+          <p>
+            Liquid analysis instruments for monitoring water quality and important parameters in
+            industrial applications.
+          </p>
+
+          <a routerLink="/products" fragment="liquid-analysis" class="featured-product-link">
+            <span>Explore products</span>
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div class="featured-bottom">
+      <span>
+        <span class="featured-bottom-dot"></span>
+        YOUR INDUSTRIAL INSTRUMENTATION PARTNER
+      </span>
+
+      <a routerLink="/contact">
+        Looking for an industrial instrument?
+        <strong>Discuss your requirement →</strong>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PRODUCT CATEGORY BROWSER
+     Add this section inside home.html where you want it shown.
+     Recommended: after Product Portfolio / Featured Products.
+========================================================== -->
+
+<section class="product-category" id="product-category">
+  <div class="product-category-shell">
+    <!-- SECTION INTRO -->
+    <div class="product-title">
+      <span class="product-title-eyebrow">
+        <span class="product-title-dot"></span>
+        INDUSTRIAL INSTRUMENTATION PRODUCTS
+      </span>
+
+      <h2>
+        Industrial measurement products
+        <span>for every application.</span>
+      </h2>
+
+      <p>
+        GNK Infra is a dealer and supplier of industrial instrumentation products, including flow
+        meters, pressure and temperature sensors, level transmitters, liquid analysers and seamless
+        data transfer solutions. Explore our product range and find suitable instruments for your
+        industrial requirements.
+      </p>
+    </div>
+
+    <!-- CATEGORY NAVIGATION + PRODUCTS -->
+    <div class="product-category-layout">
+      <!-- LEFT: CATEGORY LIST -->
+      <aside class="product-categories-panel">
+        <div class="product-categories-heading">
+          <span class="product-categories-kicker">EXPLORE OUR RANGE</span>
+
+          <h3>Product Categories</h3>
+
+          <p>Browse industrial instruments and solutions by product category.</p>
+        </div>
+
+        <div
+          class="product-categories"
+          role="group"
+          aria-label="Industrial product category filters"
+        >
+          @for (category of productCategories; track category.id) {
+            <button
+              type="button"
+              class="product-category-button"
+              [class.active]="selectedCategoryId === category.id"
+              [attr.aria-pressed]="selectedCategoryId === category.id"
+              [attr.aria-controls]="'category-products-panel'"
+              (click)="selectCategory(category.id)"
+            >
+              <span class="category-button-code">
+                {{ category.code }}
+              </span>
+
+              <span class="category-button-copy">
+                <strong>{{ category.title }}</strong>
+                <small>{{ category.description }}</small>
+              </span>
+
+              <span class="category-button-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 12H19M12 5L19 12L12 19"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="product-categories-help">
+          <span class="category-help-icon" aria-hidden="true">?</span>
+
+          <div>
+            <strong>Need help choosing a product?</strong>
+            <a routerLink="/contact">Contact our team</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT: SELECTED CATEGORY PRODUCTS -->
+      <div
+        class="product-container"
+        id="category-products-panel"
+        role="tabpanel"
+        [attr.aria-label]="selectedCategory.title + ' products'"
+      >
+        <div class="product-container-heading">
+          <div>
+            <span class="product-container-eyebrow"> EXPLORE OUR PRODUCTS </span>
+
+            <h3>{{ selectedCategory.title }}</h3>
+
+            <p>{{ selectedCategory.supportingText }}</p>
+          </div>
+
+          <span class="product-count"> {{ selectedProducts.length }} PRODUCTS </span>
+        </div>
+
+        <!-- CATEGORY PRODUCT CARDS -->
+        <div class="category-products-grid">
+          @for (product of selectedProducts; track product.id) {
+            <article class="category-product-card">
+              <div class="category-product-image">
+                <span class="category-product-number">
+                  {{ product.number }}
+                </span>
+
+                @if (!product.imageFailed) {
+                  <img
+                    [src]="product.image"
+                    [alt]="product.name + ' supplied by GNK Infra'"
+                    loading="lazy"
+                    (error)="onCategoryProductImageError(product)"
+                  />
+                } @else {
+                  <div class="category-product-image-fallback">
+                    <span>{{ selectedCategory.code }}</span>
+                    <small>Product image coming soon</small>
+                  </div>
+                }
+              </div>
+
+              <div class="category-product-content">
+                <span class="category-product-category">
+                  {{ selectedCategory.title }}
+                </span>
+
+                <h4>{{ product.name }}</h4>
+
+                <p>{{ product.description }}</p>
+
+                <a class="category-product-link" routerLink="/products" [fragment]="product.slug">
+                  <span>View product details</span>
+
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 12H19M12 5L19 12L12 19"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          } @empty {
+            <div class="category-products-empty">
+              <strong>Product information will be available soon.</strong>
+              <p>
+                Contact GNK Infra for product details and assistance with your industrial
+                instrumentation requirements.
+              </p>
+            </div>
+          }
+        </div>
+
+        <!-- CATEGORY FOOTER -->
+        <div class="product-container-footer">
+          <span> Explore {{ selectedCategory.title }} products supplied by GNK Infra. </span>
+
+          <a routerLink="/products" [fragment]="selectedCategory.id">
+            View all products
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION: WHY CHOOSE GNK INFRA
+====================================================== -->
+
+<section class="why-gnk" id="why-gnk">
+  <div class="why-gnk-container">
+    <!-- LEFT: INDUSTRIAL VISUAL -->
+    <div class="why-gnk-visual">
+      <div class="why-gnk-image">
+        <img
+          src="/product-image/Industrial Plant.jpg"
+          alt="Industrial facility using process measurement and instrumentation equipment supplied by GNK Infra"
+          loading="lazy"
+        />
+
+        <div class="why-image-shade"></div>
+
+        <!-- IMAGE TOP LABEL -->
+        <div class="why-image-top">
+          <span class="why-live-dot"></span>
+          INDUSTRIAL INSTRUMENTATION SUPPLIER
+        </div>
+
+        <!-- IMAGE BOTTOM CONTENT -->
+        <div class="why-image-content">
+          <span class="why-image-overline"> YOUR INDUSTRIAL PRODUCT PARTNER </span>
+
+          <h3>
+            The right instruments
+            <span>for your industry.</span>
+          </h3>
+
+          <p>Supplying measurement and monitoring products for industrial applications.</p>
+        </div>
+
+        <!-- VERTICAL DECORATIVE LABEL -->
+        <span class="why-image-index">GNK / 01</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: COMPANY CONTENT -->
+    <div class="why-gnk-content">
+      <!-- EYEBROW -->
+      <div class="why-gnk-eyebrow">
+        <span></span>
+        WHY CHOOSE GNK INFRA
+      </div>
+
+      <!-- HEADING -->
+      <h2>
+        Your trusted source for
+        <span>industrial instrumentation products.</span>
+      </h2>
+
+      <!-- DESCRIPTION -->
+      <p class="why-gnk-description">
+        GNK Infra is a dealer and supplier of industrial instrumentation products for measurement,
+        monitoring and process applications. Our product portfolio includes flow meters, pressure
+        and temperature sensors, level transmitters, liquid analysers and seamless data transfer
+        solutions. We help customers explore suitable products based on their industrial
+        requirements.
+      </p>
+
+      <!-- BENEFITS -->
+      <div class="why-benefit-grid">
+        <!-- BENEFIT 01 -->
+        <article class="why-benefit">
+          <div class="why-benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 3L14.8 8.2L21 9.2L16.5 13.6L17.6 20L12 17L6.4 20L7.5 13.6L3 9.2L9.2 8.2L12 3Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <div class="why-benefit-text">
+            <span>01 / PRODUCT PORTFOLIO</span>
+            <h3>Wide Product Range</h3>
+            <p>
+              Access multiple industrial instrumentation categories through one product supplier.
+            </p>
+          </div>
+        </article>
+
+        <!-- BENEFIT 02 -->
+        <article class="why-benefit">
+          <div class="why-benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+              <path
+                d="M12 7V12L15.5 14"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M8 3L5 5M16 3L19 5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="why-benefit-text">
+            <span>02 / PRODUCT ASSISTANCE</span>
+            <h3>Application-Based Guidance</h3>
+            <p>
+              Get assistance in exploring suitable instruments according to your application
+              requirements.
+            </p>
+          </div>
+        </article>
+
+        <!-- BENEFIT 03 -->
+        <article class="why-benefit">
+          <div class="why-benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 12L9 17L20 6"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M4 5H12M4 19H16"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="why-benefit-text">
+            <span>03 / INDUSTRIAL APPLICATIONS</span>
+            <h3>Products Across Industries</h3>
+            <p>
+              Explore instrumentation for flow measurement, process monitoring, level measurement
+              and liquid analysis.
+            </p>
+          </div>
+        </article>
+
+        <!-- BENEFIT 04 -->
+        <article class="why-benefit">
+          <div class="why-benefit-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M4 13V11C4 6.6 7.6 3 12 3C16.4 3 20 6.6 20 11V13"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <path
+                d="M4 12H7V18H5C4.4 18 4 17.6 4 17V12ZM20 12H17V18H19C19.6 18 20 17.6 20 17V12Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M17 19C16 20.3 14.2 21 12 21"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="why-benefit-text">
+            <span>04 / CUSTOMER SUPPORT</span>
+            <h3>Responsive Enquiry Support</h3>
+            <p>
+              Connect with our team for product information, availability enquiries and supply
+              requirements.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- CTA -->
+      <div class="why-gnk-actions">
+        <a routerLink="/contact" class="why-primary-btn">
+          Enquire About Products
+
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 12H19M12 5L19 12L12 19"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+        <span class="why-cta-note"> TELL US YOUR PRODUCT REQUIREMENT </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM INFORMATION STRIP -->
+  <div class="why-bottom-strip">
+    <div class="why-bottom-inner">
+      <span>FLOW MEASUREMENT</span>
+
+      <div class="why-strip-divider"></div>
+
+      <span>PRESSURE & TEMPERATURE</span>
+
+      <div class="why-strip-divider"></div>
+
+      <span>LEVEL MEASUREMENT</span>
+
+      <div class="why-strip-divider"></div>
+
+      <span>LIQUID ANALYSIS</span>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION: SOLUTIONS BY APPLICATION
+====================================================== -->
+
+<section class="application-solutions" id="industries">
+  <div class="application-shell">
+    <!-- SECTION HEADER -->
+    <div class="application-header">
+      <div class="application-heading">
+        <span class="application-eyebrow">
+          <span class="application-eyebrow-dot"></span>
+          INDUSTRIES WE SERVE
+        </span>
+
+        <h2>
+          Industrial instrumentation
+          <span>across diverse industries.</span>
+        </h2>
+
+        <p>
+          GNK Infra supplies industrial measurement, monitoring and data transfer products for a
+          range of industry requirements. Explore the applications supported by our flow meters,
+          pressure and temperature instruments, level transmitters and liquid analysers.
+        </p>
+      </div>
+
+      <a routerLink="/contact" class="application-header-link">
+        Discuss your industry requirements
+
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M5 12H19M12 5L19 12L12 19"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- INDUSTRY GRID -->
+    <div class="application-grid">
+      <!-- INDUSTRY 01: WATER & WASTEWATER -->
+      <article class="application-card application-card--flow">
+        <div class="application-card-top">
+          <span class="application-number">01</span>
+          <span class="application-card-label">WATER INDUSTRY</span>
+        </div>
+
+        <div class="application-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M32 7C32 7 17 26 17 37C17 45.3 23.7 52 32 52C40.3 52 47 45.3 47 37C47 26 32 7 32 7Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M24 38C24 42.4 27.6 46 32 46"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path d="M11 57H53" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="application-card-content">
+          <span class="application-card-category"> WATER MEASUREMENT & QUALITY </span>
+
+          <h3>Water & Wastewater</h3>
+
+          <p>
+            Product solutions for water flow measurement, metering, liquid level monitoring and
+            water quality analysis across water and wastewater applications.
+          </p>
+
+          <div class="application-tags">
+            <span>Flow Meters</span>
+            <span>AMR Water Meters</span>
+            <span>Liquid Analysers</span>
+          </div>
+
+          <a routerLink="/products" fragment="flow-measurement" class="application-card-link">
+            <span>Explore products</span>
+
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <span class="application-decoration"></span>
+      </article>
+
+      <!-- INDUSTRY 02: CHEMICAL & PROCESS -->
+      <article class="application-card application-card--pressure">
+        <div class="application-card-top">
+          <span class="application-number">02</span>
+          <span class="application-card-label">PROCESS INDUSTRY</span>
+        </div>
+
+        <div class="application-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M16 10V27L10 38V51H54V38L48 27V10"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M16 10H48M10 38H54"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path d="M19 44H45" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="25" cy="33" r="2" fill="currentColor" />
+            <circle cx="36" cy="29" r="2" fill="currentColor" />
+            <circle cx="42" cy="35" r="2" fill="currentColor" />
+          </svg>
+        </div>
+
+        <div class="application-card-content">
+          <span class="application-card-category"> PROCESS MEASUREMENT & MONITORING </span>
+
+          <h3>Chemical & Process Industries</h3>
+
+          <p>
+            Explore instrumentation for monitoring process pressure, temperature, liquid flow and
+            tank levels in chemical and industrial process applications.
+          </p>
+
+          <div class="application-tags">
+            <span>Pressure Sensors</span>
+            <span>Level Transmitters</span>
+            <span>Liquid Analysers</span>
+          </div>
+
+          <a routerLink="/products" fragment="pressure-temperature" class="application-card-link">
+            <span>Explore products</span>
+
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <span class="application-decoration"></span>
+      </article>
+
+      <!-- INDUSTRY 03: FOOD & BEVERAGE -->
+      <article class="application-card application-card--water">
+        <div class="application-card-top">
+          <span class="application-number">03</span>
+          <span class="application-card-label">FOOD PROCESSING</span>
+        </div>
+
+        <div class="application-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M32 8C32 8 17 27 17 38C17 46 23.7 53 32 53C40.3 53 47 46 47 38C47 27 32 8 32 8Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M25 39C25 43 28 46 32 46"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <path d="M12 57H52" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="application-card-content">
+          <span class="application-card-category"> FLOW & PROCESS MONITORING </span>
+
+          <h3>Food & Beverage Processing</h3>
+
+          <p>
+            Measurement and monitoring products for liquid flow, process temperature, tank levels
+            and liquid quality requirements in food and beverage operations.
+          </p>
+
+          <div class="application-tags">
+            <span>Flow Measurement</span>
+            <span>Temperature Sensors</span>
+            <span>Liquid Analysis</span>
+          </div>
+
+          <a routerLink="/products" fragment="liquid-analysis" class="application-card-link">
+            <span>Explore products</span>
+
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <span class="application-decoration"></span>
+      </article>
+
+      <!-- INDUSTRY 04: MANUFACTURING & UTILITIES -->
+      <article class="application-card application-card--piping">
+        <div class="application-card-top">
+          <span class="application-number">04</span>
+          <span class="application-card-label">INDUSTRIAL OPERATIONS</span>
+        </div>
+
+        <div class="application-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M10 54V25L22 16V25L34 16V25L46 16V54"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M8 54H56" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path
+              d="M19 34H25V41H19V34ZM32 34H38V41H32V34ZM19 46H25V52H19V46ZM32 46H38V52H32V46Z"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+            <path d="M47 27H54V54" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="application-card-content">
+          <span class="application-card-category"> INDUSTRIAL INSTRUMENTATION </span>
+
+          <h3>Manufacturing & Utilities</h3>
+
+          <p>
+            Industrial instrumentation for process measurement, pressure and temperature monitoring,
+            equipment sensing, level measurement and data transfer requirements.
+          </p>
+
+          <div class="application-tags">
+            <span>Process Sensors</span>
+            <span>Level Measurement</span>
+            <span>Data Transfer</span>
+          </div>
+
+          <a routerLink="/products" fragment="seamless-data-transfer" class="application-card-link">
+            <span>Explore products</span>
+
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 12H19M12 5L19 12L12 19"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <span class="application-decoration"></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SECTION: HOW WE WORK
+====================================================== -->
+
+<section class="how-we-work" id="how-we-work">
+  <div class="work-shell">
+    <!-- SECTION HEADER -->
+    <div class="work-header">
+      <div class="work-heading-content">
+        <span class="work-eyebrow">
+          <span class="work-eyebrow-dot"></span>
+          OUR WORKING APPROACH
+        </span>
+
+        <h2>
+          From enquiry to
+          <span>the right solution.</span>
+        </h2>
+
+        <p>
+          A clear and collaborative approach to understanding your industrial requirements and
+          identifying suitable product solutions.
+        </p>
+      </div>
+    </div>
+
+    <!-- PROCESS TIMELINE -->
+    <div class="work-process">
+      <div class="work-process-line">
+        <span class="work-process-progress"></span>
+      </div>
+
+      <!-- STEP 01 -->
+      <article class="work-step">
+        <div class="work-step-marker">
+          <span class="work-step-number">01</span>
+
+          <div class="work-step-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path
+                d="M7 10H41V34H21L12 41V34H7V10Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M15 18H33M15 25H28"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="work-step-content">
+          <span class="work-step-label"> FIRST CONTACT </span>
+
+          <h3>Understand Your Requirements</h3>
+
+          <p>
+            Tell us about your industrial application, operating requirements and the products you
+            are looking for.
+          </p>
+
+          <div class="work-step-footer">
+            <span>01</span>
+            <span>ENQUIRY</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 02 -->
+      <article class="work-step">
+        <div class="work-step-marker">
+          <span class="work-step-number">02</span>
+
+          <div class="work-step-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <circle cx="21" cy="21" r="13" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M30.5 30.5L41 41"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M15 21H27M21 15V27"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="work-step-content">
+          <span class="work-step-label"> APPLICATION REVIEW </span>
+
+          <h3>Review the Application</h3>
+
+          <p>
+            We review the available application details to understand the process conditions and
+            relevant product specifications.
+          </p>
+
+          <div class="work-step-footer">
+            <span>02</span>
+            <span>ASSESSMENT</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 03 -->
+      <article class="work-step">
+        <div class="work-step-marker">
+          <span class="work-step-number">03</span>
+
+          <div class="work-step-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path
+                d="M24 5L29 16L41 18L32 27L34 40L24 34L14 40L16 27L7 18L19 16L24 5Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M18 24L22 28L30 20"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="work-step-content">
+          <span class="work-step-label"> PRODUCT SELECTION </span>
+
+          <h3>Recommend Suitable Solutions</h3>
+
+          <p>
+            We help identify suitable instruments, equipment and components based on your stated
+            requirements.
+          </p>
+
+          <div class="work-step-footer">
+            <span>03</span>
+            <span>RECOMMENDATION</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 04 -->
+      <article class="work-step">
+        <div class="work-step-marker">
+          <span class="work-step-number">04</span>
+
+          <div class="work-step-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path
+                d="M8 25V21C8 12.2 15.2 5 24 5C32.8 5 40 12.2 40 21V25"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M8 22H14V34H11C9.3 34 8 32.7 8 31V22ZM40 22H34V34H37C38.7 34 40 32.7 40 31V22Z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M34 36C31.5 39 28 41 24 41"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="work-step-content">
+          <span class="work-step-label"> CUSTOMER SUPPORT </span>
+
+          <h3>Support Your Next Step</h3>
+
+          <p>
+            Connect with our team for product enquiries, further clarification and the next steps in
+            your selection process.
+          </p>
+
+          <div class="work-step-footer">
+            <span>04</span>
+            <span>FOLLOW-UP</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

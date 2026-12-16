@@ -1,0 +1,1092 @@
+/* =====================================================
+   GNK INFRA
+   PREMIUM INDUSTRIAL CORPORATE FOOTER
+   Design: Neumorphism + Modern Corporate
+===================================================== */
+
+/* =====================================================
+   01. FOOTER FOUNDATION
+===================================================== */
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.site-footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  background: #102a46;
+
+  color: #ffffff;
+
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+  width: min(92%, 1380px);
+  margin-inline: auto;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+/* =====================================================
+   02. FOOTER CTA SECTION
+===================================================== */
+
+.footer-cta {
+  padding: 65px 0 0;
+  background: #edf1f6;
+}
+
+.footer-cta__card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 35px;
+
+  padding: 42px 48px;
+
+  min-height: 210px;
+
+  background: linear-gradient(115deg, #153d63 0%, #174b76 65%, #267fa3 100%);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+
+  box-shadow: 10px 10px 24px rgba(16, 42, 70, 0.16), -6px -6px 18px rgba(255, 255, 255, 0.75);
+
+  isolation: isolate;
+}
+
+/* CTA DECORATIVE BACKGROUND */
+
+.footer-decoration {
+  position: absolute;
+
+  width: 360px;
+  height: 360px;
+
+  right: -85px;
+  top: -165px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.025), 0 0 0 70px rgba(255, 255, 255, 0.02);
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+/* CTA CONTENT */
+
+.footer-cta__content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 690px;
+
+  .footer-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #a6d9ef;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 2.4px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+
+    color: #ffffff;
+
+    font-family: 'Manrope', sans-serif;
+
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 800;
+
+    line-height: 1.25;
+    letter-spacing: -1.1px;
+
+    span {
+      color: #a6d9ef;
+    }
+  }
+
+  p {
+    max-width: 600px;
+
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+}
+
+/* CTA ACTIONS */
+
+.footer-cta__actions {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+.footer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 47px;
+
+  padding: 12px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #a6d9ef;
+    outline-offset: 4px;
+  }
+}
+
+.footer-btn--light {
+  background: #edf1f6;
+  color: #153d63;
+
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15), -3px -3px 8px rgba(255, 255, 255, 0.15);
+
+  &:hover {
+    background: #ffffff;
+    color: #153d63;
+  }
+}
+
+.footer-btn--outline {
+  color: #ffffff;
+  background: transparent;
+
+  border-color: rgba(255, 255, 255, 0.4);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+}
+
+/* =====================================================
+   03. MAIN FOOTER
+===================================================== */
+
+.footer-main {
+  position: relative;
+
+  padding: 75px 0 60px;
+
+  background: #102a46;
+}
+
+.footer-main::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  left: 4%;
+  right: 4%;
+
+  height: 1px;
+
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* FOOTER MAIN GRID */
+
+.footer-main__grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(0, 1.8fr)
+    minmax(0, 0.8fr)
+    minmax(0, 1.15fr);
+
+  gap: 38px;
+
+  align-items: start;
+}
+
+/* =====================================================
+   04. BRAND SECTION
+===================================================== */
+
+.footer-brand {
+  min-width: 0;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 9px 13px;
+
+  background: #edf1f6;
+
+  border-radius: 10px;
+
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15), -3px -3px 10px rgba(255, 255, 255, 0.06);
+
+  img {
+    width: 146px;
+    height: auto;
+    max-height: 48px;
+
+    display: block;
+
+    object-fit: contain;
+  }
+}
+
+.footer-brand__description {
+  margin: 22px 0 24px;
+
+  max-width: 310px;
+
+  color: #aebdce;
+
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* COMPANY SUPPORT HIGHLIGHT */
+
+.footer-brand__highlight {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px;
+
+  background: rgba(255, 255, 255, 0.055);
+
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 12px;
+
+  .highlight-icon {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    color: #a6d9ef;
+    background: rgba(255, 255, 255, 0.08);
+
+    font-size: 15px;
+  }
+
+  strong {
+    display: block;
+
+    color: #ffffff;
+
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: #aebdce;
+
+    font-size: 9px;
+    line-height: 1.5;
+  }
+}
+
+/* =====================================================
+   05. SOCIAL MEDIA
+===================================================== */
+
+.footer-social {
+  margin-top: 27px;
+}
+
+.footer-social__label {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #8ea5bd;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1.8px;
+}
+
+.footer-social__links {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 9px;
+
+  a {
+    width: 35px;
+    height: 35px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    color: #d6e1ed;
+    background: rgba(255, 255, 255, 0.075);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    font-size: 13px;
+
+    transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      color: #153d63;
+      background: #ffffff;
+
+      transform: translateY(-4px);
+
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #a6d9ef;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* =====================================================
+   06. FOOTER COLUMN HEADINGS
+===================================================== */
+
+.footer-column-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 25px;
+
+  h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: -0.2px;
+  }
+}
+
+.footer-heading-line {
+  width: 20px;
+  height: 3px;
+
+  flex-shrink: 0;
+
+  border-radius: 5px;
+
+  background: #5bafd0;
+}
+
+/* =====================================================
+   07. PRODUCT DIRECTORY
+===================================================== */
+
+.footer-products {
+  min-width: 0;
+}
+
+.footer-products__grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 25px 18px;
+}
+
+.footer-product-group {
+  min-width: 0;
+}
+
+.footer-product-group__title {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: #ffffff;
+
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+
+  line-height: 1.5;
+
+  transition: color 0.3s ease;
+
+  fa-icon {
+    color: #71bad7;
+
+    font-size: 9px;
+
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    color: #91d3ed;
+
+    fa-icon {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.footer-product-group ul {
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: inline-block;
+
+    color: #aebdce;
+
+    font-size: 10px;
+    line-height: 1.6;
+
+    transition: color 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      color: #91d3ed;
+      transform: translateX(3px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #91d3ed;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* VIEW COMPLETE PRODUCT RANGE */
+
+.footer-view-all {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 25px;
+  padding-top: 14px;
+
+  width: 100%;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  color: #91d3ed;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  transition: color 0.3s ease;
+
+  fa-icon {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    color: #ffffff;
+
+    fa-icon {
+      transform: translateX(4px);
+    }
+  }
+}
+
+/* =====================================================
+   08. COMPANY NAVIGATION
+===================================================== */
+
+.footer-company {
+  min-width: 0;
+}
+
+.footer-nav-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  li {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #aebdce;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    transition: color 0.3s ease, transform 0.3s ease;
+
+    fa-icon {
+      color: #71bad7;
+
+      font-size: 9px;
+
+      opacity: 0.7;
+    }
+
+    &:hover {
+      color: #ffffff;
+      transform: translateX(4px);
+
+      fa-icon {
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #91d3ed;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* =====================================================
+   09. CONTACT SECTION
+===================================================== */
+
+.footer-contact {
+  min-width: 0;
+}
+
+.footer-contact__intro {
+  margin: -7px 0 23px;
+
+  color: #aebdce;
+
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* CONTACT ITEMS */
+
+.footer-contact__item {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 17px;
+
+  min-width: 0;
+
+  color: #ffffff;
+}
+
+.footer-contact__icon {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+
+  color: #91d3ed;
+  background: rgba(255, 255, 255, 0.075);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  font-size: 13px;
+
+  transition: all 0.3s ease;
+}
+
+.footer-contact__item:hover .footer-contact__icon {
+  color: #153d63;
+  background: #ffffff;
+
+  transform: translateY(-2px);
+}
+
+.footer-contact__icon--whatsapp {
+  color: #8ce2b0;
+}
+
+.footer-contact__text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+
+  small {
+    color: #8ea5bd;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+  }
+
+  strong {
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    transition: color 0.3s ease;
+  }
+}
+
+.footer-contact__item:hover .footer-contact__text strong {
+  color: #91d3ed;
+}
+
+/* CONTACT CTA BUTTON */
+
+.footer-contact__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-top: 22px;
+
+  padding: 13px 16px;
+
+  border-radius: 11px;
+
+  color: #ffffff;
+
+  background: #153d63;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.16), -3px -3px 9px rgba(255, 255, 255, 0.035);
+
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+
+  fa-icon {
+    color: #91d3ed;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    color: #ffffff;
+    background: #267fa3;
+
+    transform: translateY(-2px);
+
+    fa-icon {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid #91d3ed;
+    outline-offset: 3px;
+  }
+}
+
+/* =====================================================
+   10. FOOTER BOTTOM BAR
+===================================================== */
+
+.footer-bottom {
+  position: relative;
+
+  background: #0b2138;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom__inner {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+}
+
+/* COPYRIGHT */
+
+.footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  color: #a6b7c9;
+
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* LEGAL LINKS */
+
+.footer-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 23px;
+
+  a {
+    color: #a6b7c9;
+
+    font-size: 10px;
+
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #91d3ed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #91d3ed;
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* BACK TO TOP BUTTON */
+
+.footer-back-top {
+  width: 39px;
+  height: 39px;
+
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 11px;
+
+  color: #ffffff;
+  background: #153d63;
+
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+
+  &:hover {
+    background: #267fa3;
+    transform: translateY(-4px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #91d3ed;
+    outline-offset: 3px;
+  }
+}
+
+/* =====================================================
+   11. LARGE TABLET
+===================================================== */
+
+@media (max-width: 1200px) {
+  .footer-main__grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.5fr);
+
+    gap: 45px 38px;
+  }
+
+  .footer-brand {
+    max-width: 420px;
+  }
+
+  .footer-products {
+    min-width: 0;
+  }
+}
+
+/* =====================================================
+   12. TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+  .footer-cta {
+    padding-top: 50px;
+  }
+
+  .footer-cta__card {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 25px;
+
+    padding: 35px;
+  }
+
+  .footer-main {
+    padding: 60px 0 45px;
+  }
+
+  .footer-main__grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 40px 30px;
+  }
+
+  .footer-bottom__inner {
+    min-height: 80px;
+
+    gap: 18px;
+  }
+}
+
+/* =====================================================
+   13. MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+  .footer-cta {
+    padding-top: 35px;
+  }
+
+  .footer-cta__card {
+    padding: 27px 23px;
+
+    border-radius: 17px;
+  }
+
+  .footer-cta__content {
+    h2 {
+      font-size: 25px;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      font-size: 12px;
+    }
+  }
+
+  .footer-cta__actions {
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    .footer-btn {
+      width: 100%;
+    }
+  }
+
+  .footer-main {
+    padding: 48px 0 35px;
+  }
+
+  .footer-main__grid {
+    grid-template-columns: 1fr;
+
+    gap: 42px;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+  .footer-brand__description {
+    max-width: 480px;
+  }
+
+  .footer-products__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 15px;
+  }
+
+  .footer-column-heading {
+    margin-bottom: 21px;
+  }
+
+  .footer-company {
+    width: 100%;
+  }
+
+  .footer-contact {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .footer-bottom__inner {
+    padding-top: 22px;
+    padding-bottom: 22px;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 17px;
+  }
+
+  .footer-legal {
+    justify-content: flex-start;
+    gap: 13px 19px;
+  }
+
+  .footer-back-top {
+    position: absolute;
+    right: 4%;
+    bottom: 21px;
+  }
+}
+
+/* =====================================================
+   14. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 380px) {
+  .footer-container {
+    width: 94%;
+  }
+
+  .footer-cta__card {
+    padding: 23px 18px;
+  }
+
+  .footer-cta__content h2 {
+    font-size: 22px;
+  }
+
+  .footer-products__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-product-group__title {
+    font-size: 12px;
+  }
+
+  .footer-product-group ul a {
+    font-size: 10.5px;
+  }
+
+  .footer-copyright {
+    max-width: 85%;
+  }
+}
+
+/* =====================================================
+   15. REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer *,
+  .site-footer *::before,
+  .site-footer *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+}

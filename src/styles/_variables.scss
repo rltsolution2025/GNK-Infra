@@ -1,0 +1,23 @@
+:root {
+  --page-bg: #edf1f6;
+  --surface: #edf1f6;
+
+  --primary: #153d63;
+  --accent: #267fa3;
+
+  --text-primary: #14213d;
+  --text-secondary: #64748b;
+
+  --shadow-light: #ffffff;
+  --shadow-dark: #cbd2dc;
+
+  --shadow-raised: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+
+  --shadow-inset: inset 5px 5px 12px var(--shadow-dark), inset -5px -5px 12px var(--shadow-light);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --transition: 0.3s ease;
+}

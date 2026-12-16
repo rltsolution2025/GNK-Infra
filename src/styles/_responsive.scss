@@ -1,0 +1,124 @@
+/* =========================================
+   GNK INFRA - RESPONSIVE SYSTEM
+========================================= */
+
+/* COMMON CONTAINER */
+
+.container {
+  width: min(92%, 1320px);
+  margin-inline: auto;
+}
+
+/* SECTION SPACING */
+
+.section {
+  padding: 100px 0;
+}
+
+/* GRID SYSTEM */
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* FLEX UTILITIES */
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .section {
+    padding: 75px 0;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .section-title {
+    font-size: 2.4rem;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .container {
+    width: min(92%, 100%);
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-description {
+    font-size: 0.95rem;
+  }
+
+  .flex-between {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+
+  .btn-lg {
+    padding: 14px 22px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  h1 {
+    letter-spacing: -1px;
+  }
+
+  .section {
+    padding: 45px 0;
+  }
+
+  .btn {
+    font-size: 0.88rem;
+    padding: 12px 18px;
+  }
+}

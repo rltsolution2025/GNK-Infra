@@ -1,0 +1,234 @@
+<footer class="site-footer">
+  <!-- ==========================================
+       01. MAIN FOOTER
+  =========================================== -->
+
+  <div class="footer-main">
+    <div class="footer-container">
+      <div class="footer-main__grid">
+        <!-- COMPANY INFORMATION -->
+
+        <div class="footer-brand">
+          <a routerLink="/" class="footer-logo" aria-label="GNK Infra Home">
+            <img
+              src="/images/gnk-logo.svg"
+              alt="GNK Infra"
+              width="160"
+              height="52"
+              loading="lazy"
+            />
+          </a>
+
+          <p class="footer-brand__description">
+            {{ companyDescription }}
+          </p>
+
+          <!-- COMPANY HIGHLIGHTS -->
+
+          <div class="footer-brand__highlight">
+            <span class="highlight-icon">
+              <fa-icon [icon]="faHeadset"></fa-icon>
+            </span>
+
+            <span>
+              <strong>Need product assistance?</strong>
+
+              <small> Our team is ready to help with your enquiry. </small>
+            </span>
+          </div>
+
+          <!-- SOCIAL MEDIA -->
+
+          <div class="footer-social">
+            <span class="footer-social__label"> FOLLOW US </span>
+
+            <div class="footer-social__links">
+              @for (social of socialLinks; track social.name) {
+                <a
+                  [href]="social.url"
+                  [attr.aria-label]="social.name"
+                  [title]="social.name"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <fa-icon [icon]="social.icon"></fa-icon>
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT DIRECTORY -->
+
+        <div class="footer-products">
+          <div class="footer-column-heading">
+            <span class="footer-heading-line"></span>
+
+            <h3>Our Products</h3>
+          </div>
+
+          <div class="footer-products__grid">
+            @for (category of productCategories; track category.fragment) {
+              <div class="footer-product-group">
+                <a
+                  [routerLink]="['/products']"
+                  [fragment]="category.fragment"
+                  class="footer-product-group__title"
+                >
+                  {{ category.title }}
+
+                  <fa-icon [icon]="faArrowRight"></fa-icon>
+                </a>
+
+                <ul>
+                  @for (product of category.products; track product.fragment) {
+                    <li>
+                      <a [routerLink]="['/products']" [fragment]="product.fragment">
+                        {{ product.name }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+
+          <a routerLink="/products" class="footer-view-all">
+            View Complete Product Range
+
+            <fa-icon [icon]="faArrowRight"></fa-icon>
+          </a>
+        </div>
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-company">
+          <div class="footer-column-heading">
+            <span class="footer-heading-line"></span>
+
+            <h3>Explore GNK</h3>
+          </div>
+
+          <ul class="footer-nav-list">
+            @for (link of quickLinks; track link.route) {
+              <li>
+                <a [routerLink]="link.route">
+                  <fa-icon [icon]="faArrowRight"></fa-icon>
+
+                  <span>{{ link.name }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="footer-contact">
+          <div class="footer-column-heading">
+            <span class="footer-heading-line"></span>
+
+            <h3>Get in Touch</h3>
+          </div>
+
+          <p class="footer-contact__intro">
+            Have a product enquiry or need more information? Contact our team.
+          </p>
+
+          <!-- EMAIL -->
+
+          <a class="footer-contact__item" [href]="'mailto:' + contactEmail">
+            <span class="footer-contact__icon">
+              <fa-icon [icon]="faEnvelope"></fa-icon>
+            </span>
+
+            <span class="footer-contact__text">
+              <small>EMAIL US</small>
+
+              <strong>{{ contactEmail }}</strong>
+            </span>
+          </a>
+
+          <!-- PHONE -->
+
+          <a class="footer-contact__item" [href]="'tel:' + contactPhoneLink">
+            <span class="footer-contact__icon">
+              <fa-icon [icon]="faPhone"></fa-icon>
+            </span>
+
+            <span class="footer-contact__text">
+              <small>CALL US</small>
+
+              <strong>{{ contactPhone }}</strong>
+            </span>
+          </a>
+
+          <!-- WHATSAPP -->
+
+          <a
+            class="footer-contact__item"
+            [href]="'https://wa.me/' + whatsappNumber"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="footer-contact__icon footer-contact__icon--whatsapp">
+              <fa-icon [icon]="faPhone"></fa-icon>
+            </span>
+
+            <span class="footer-contact__text">
+              <small>WHATSAPP SUPPORT</small>
+
+              <strong>Chat With Our Team</strong>
+            </span>
+          </a>
+
+          <!-- CONTACT CTA -->
+
+          <a routerLink="/contact" class="footer-contact__button">
+            Send an Enquiry
+
+            <fa-icon [icon]="faArrowRight"></fa-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       02. FOOTER BOTTOM
+  =========================================== -->
+
+  <div class="footer-bottom">
+    <div class="footer-container footer-bottom__inner">
+      <!-- COPYRIGHT -->
+
+      <div class="footer-copyright">
+        <span> © {{ currentYear }} {{ companyName }}. </span>
+
+        <span> All Rights Reserved. </span>
+      </div>
+
+      <!-- LEGAL LINKS -->
+
+      <nav class="footer-legal" aria-label="Legal information">
+        @for (link of legalLinks; track link.route) {
+          <a [routerLink]="link.route">
+            {{ link.name }}
+          </a>
+        }
+      </nav>
+
+      <!-- BACK TO TOP -->
+
+      <button
+        type="button"
+        class="footer-back-top"
+        aria-label="Back to top"
+        title="Back to top"
+        (click)="scrollToTop()"
+      >
+        <fa-icon [icon]="faArrowUp"></fa-icon>
+      </button>
+    </div>
+  </div>
+</footer>

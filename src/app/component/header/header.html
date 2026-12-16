@@ -1,0 +1,321 @@
+<header class="site-header">
+  <!-- ======================================
+       TOP UTILITY BAR
+  ======================================= -->
+
+  <nav class="utility-bar" aria-label="Company contact and social links">
+    <div class="header-container utility-bar__inner">
+      <!-- COMPANY MESSAGE -->
+
+      <div class="utility-intro">
+        <span class="utility-status"></span>
+
+        <span> Industrial Flow Measurement & Engineering Solutions </span>
+      </div>
+
+      <!-- CONTACT INFORMATION -->
+
+      <div class="utility-contact">
+        <a
+          class="utility-contact__link"
+          [href]="'mailto:' + contactEmail"
+          [attr.aria-label]="'Email ' + contactEmail"
+        >
+          <fa-icon [icon]="faEnvelope"></fa-icon>
+
+          <span>{{ contactEmail }}</span>
+        </a>
+
+        <span class="utility-separator"></span>
+
+        <a
+          class="utility-contact__link"
+          [href]="'tel:' + contactPhoneLink"
+          [attr.aria-label]="'Call ' + contactPhone"
+        >
+          <fa-icon [icon]="faPhone"></fa-icon>
+
+          <span>{{ contactPhone }}</span>
+        </a>
+      </div>
+
+      <!-- SOCIAL MEDIA -->
+
+      <div class="utility-social" aria-label="Social media">
+        @for (social of socialLinks; track social.name) {
+          <a
+            class="social-link"
+            [href]="social.url"
+            [attr.aria-label]="social.name"
+            [title]="social.name"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <fa-icon [icon]="social.icon"></fa-icon>
+          </a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================================
+       PRIMARY NAVIGATION
+  ======================================= -->
+
+  <nav class="primary-nav" aria-label="Main navigation">
+    <div class="header-container primary-nav__inner">
+      <!-- BRAND LOGO -->
+
+      <a routerLink="/" class="brand" aria-label="GNK Infra Home" (click)="closeAllMenus()">
+        <img
+          class="gnk-logo"
+          src="/images/gnk-logo.svg"
+          alt="GNK Infra"
+          width="160"
+          height="52"
+          fetchpriority="high"
+        />
+      </a>
+
+      <!-- MOBILE TOGGLE -->
+
+      <button
+        class="mobile-toggle"
+        type="button"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="primary-menu"
+        [attr.aria-label]="menuOpen() ? 'Close navigation' : 'Open navigation'"
+        (click)="toggleMenu()"
+      >
+        @if (menuOpen()) {
+          <fa-icon [icon]="faXmark"></fa-icon>
+        } @else {
+          <fa-icon [icon]="faBars"></fa-icon>
+        }
+      </button>
+
+      <!-- NAVIGATION PANEL -->
+
+      <div class="nav-panel" id="primary-menu" [class.is-open]="menuOpen()">
+        <!-- NAVIGATION LINKS -->
+
+        <div class="nav-links">
+          <!-- HOME -->
+
+          <a
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link"
+            (click)="closeAllMenus()"
+          >
+            Home
+          </a>
+
+          <!-- ABOUT -->
+
+          <a
+            routerLink="/about"
+            routerLinkActive="is-active"
+            class="nav-link"
+            (click)="closeAllMenus()"
+          >
+            About Us
+          </a>
+
+          <!-- ======================================
+               PRODUCTS MEGA MENU
+          ======================================= -->
+
+          <div
+            class="nav-item nav-item--mega"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: false }"
+          >
+            <!-- MEGA MENU TRIGGER -->
+
+            <button
+              type="button"
+              class="nav-link mega-trigger"
+              [class.is-open]="productsOpen()"
+              [attr.aria-expanded]="productsOpen()"
+              aria-controls="products-mega-menu"
+              (click)="toggleProducts()"
+            >
+              <span>Products</span>
+
+              <fa-icon class="mega-chevron" [icon]="faChevronDown"> </fa-icon>
+            </button>
+
+            <!-- MEGA MENU CONTENT -->
+
+            <div
+              class="mega-menu"
+              id="products-mega-menu"
+              [class.is-open]="productsOpen()"
+              [attr.aria-hidden]="!productsOpen()"
+            >
+              <!-- MEGA MENU HEADER -->
+
+              <div class="mega-menu__header">
+                <div class="mega-menu__heading">
+                  <span class="mega-eyebrow"> OUR PRODUCT PORTFOLIO </span>
+
+                  <h2>
+                    Industrial Solutions,
+                    <span>Built for Performance.</span>
+                  </h2>
+
+                  <p>
+                    Explore our range of industrial measurement, instrumentation, water treatment
+                    and piping solutions.
+                  </p>
+                </div>
+
+                <a routerLink="/products" class="mega-view-all" (click)="closeAllMenus()">
+                  <span>View All Products</span>
+
+                  <fa-icon [icon]="faArrowRight"></fa-icon>
+                </a>
+              </div>
+
+              <!-- PRODUCT CATEGORY GRID -->
+
+              <div class="mega-menu__grid">
+                @for (category of productCategories; track category.fragment) {
+                  <article class="mega-category">
+                    <!-- CATEGORY HEADING -->
+
+                    <a
+                      class="mega-category__heading"
+                      [routerLink]="['/products']"
+                      [fragment]="category.fragment"
+                      (click)="closeAllMenus()"
+                    >
+                      <span class="category-icon">
+                        <fa-icon [icon]="category.icon"></fa-icon>
+                      </span>
+
+                      <span class="category-heading-content">
+                        <strong>{{ category.title }}</strong>
+
+                        <small>{{ category.description }}</small>
+                      </span>
+                    </a>
+
+                    <!-- CATEGORY PRODUCT LIST -->
+
+                    <ul class="mega-product-list">
+                      @for (product of category.products; track product.fragment) {
+                        <li>
+                          <a
+                            [routerLink]="['/products']"
+                            [fragment]="product.fragment"
+                            (click)="closeAllMenus()"
+                          >
+                            <span>{{ product.name }}</span>
+
+                            <fa-icon [icon]="faArrowRight"></fa-icon>
+                          </a>
+                        </li>
+                      }
+                    </ul>
+
+                    <!-- CATEGORY FOOTER -->
+
+                    <a
+                      class="category-view"
+                      [routerLink]="['/products']"
+                      [fragment]="category.fragment"
+                      (click)="closeAllMenus()"
+                    >
+                      Explore {{ category.shortName }}
+
+                      <fa-icon [icon]="faArrowRight"></fa-icon>
+                    </a>
+                  </article>
+                }
+              </div>
+
+              <!-- MEGA MENU FOOTER -->
+
+              <div class="mega-menu__footer">
+                <div class="mega-footer-info">
+                  <span class="mega-footer-icon">
+                    <fa-icon [icon]="faPhone"></fa-icon>
+                  </span>
+
+                  <span>
+                    <strong>Need help choosing the right product?</strong>
+
+                    <small> Speak with our team for product information and assistance. </small>
+                  </span>
+                </div>
+
+                <a routerLink="/contact" class="mega-footer-link" (click)="closeAllMenus()">
+                  Contact Our Team
+
+                  <fa-icon [icon]="faArrowRight"></fa-icon>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- INDUSTRIES -->
+
+          <a
+            routerLink="/industries"
+            routerLinkActive="is-active"
+            class="nav-link"
+            (click)="closeAllMenus()"
+          >
+            Industries
+          </a>
+
+          <!-- PROJECTS -->
+
+          <a
+            routerLink="/projects"
+            routerLinkActive="is-active"
+            class="nav-link"
+            (click)="closeAllMenus()"
+          >
+            Projects
+          </a>
+
+          <!-- SERVICES -->
+
+          <a
+            routerLink="/services"
+            routerLinkActive="is-active"
+            class="nav-link"
+            (click)="closeAllMenus()"
+          >
+            Services
+          </a>
+
+          <!-- MOBILE CONTACT -->
+
+          <a
+            routerLink="/contact"
+            routerLinkActive="is-active"
+            class="nav-link mobile-contact-link"
+            (click)="closeAllMenus()"
+          >
+            Contact Us
+          </a>
+        </div>
+
+        <!-- NAVIGATION CTA -->
+
+        <a routerLink="/contact" class="nav-cta" (click)="closeAllMenus()">
+          <span class="nav-cta__text"> Request a Quote </span>
+
+          <span class="nav-cta__icon">
+            <fa-icon [icon]="faArrowRight"></fa-icon>
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
