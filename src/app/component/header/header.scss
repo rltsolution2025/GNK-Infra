@@ -214,20 +214,16 @@
 
 .gnk-logo {
   display: block;
-
-  width: 165px;
-  height: auto;
-  max-height: 55px;
+  width: 220px;
+  height: 105px;
+  max-height: 105px;
 
   object-fit: contain;
   object-position: left center;
 
   transition: transform 0.3s ease;
-
-  &:hover {
-    transform: scale(1.025);
-  }
 }
+
 
 /* =====================================================
    05. NAVIGATION PANEL

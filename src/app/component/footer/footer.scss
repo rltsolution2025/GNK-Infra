@@ -264,23 +264,49 @@
 .footer-logo {
   display: inline-flex;
   align-items: center;
-
-  padding: 9px 13px;
-
-  background: #edf1f6;
-
-  border-radius: 10px;
-
-  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.15), -3px -3px 10px rgba(255, 255, 255, 0.06);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 
   img {
-    width: 146px;
-    height: auto;
-    max-height: 48px;
-
     display: block;
+    width: 220px;
+    height: auto;
+    max-height: none;
 
     object-fit: contain;
+    object-position: left center;
+
+    border-radius: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-logo img {
+    width: 185px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-logo img {
+    width: 160px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .footer-logo img {
+    width: 185px;
+    height: 70px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .footer-logo img {
+    width: 160px;
+    height: 60px;
   }
 }
 
