@@ -14,6 +14,8 @@ import { faArrowRight, faGaugeHigh, faHeadset } from '@fortawesome/free-solid-sv
 
 import type { WebGLRenderer } from 'three';
 
+
+
 // ============================================================
 // PRODUCT CATEGORY TYPES
 // ============================================================
@@ -91,13 +93,61 @@ export class Home {
   // Brand section scroll, parallax and pointer-listener cleanup.
   private brandMotionCleanup: (() => void) | null = null;
 
+  private industryRevealObserver: IntersectionObserver | null = null;
+
+  private initializeIndustryReveal(root: HTMLElement): void {
+    const section = root.querySelector('#industry-applications') as HTMLElement | null;
+
+    if (!section) return;
+
+    const revealElements = Array.from(
+      section.querySelectorAll('[data-industry-reveal]'),
+    ) as HTMLElement[];
+
+    if (!revealElements.length) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealElements.forEach((element) => {
+        element.classList.add('is-visible');
+      });
+
+      return;
+    }
+
+    section.classList.add('is-motion-ready');
+
+    this.industryRevealObserver?.disconnect();
+
+    this.industryRevealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px',
+      },
+    );
+
+    revealElements.forEach((element) => {
+      this.industryRevealObserver?.observe(element);
+    });
+  }
+
   // ========================================================
   // ICONS
   // ========================================================
-
+  
   readonly faArrowRight = faArrowRight;
   readonly faGaugeHigh = faGaugeHigh;
   readonly faHeadset = faHeadset;
+  
 
   readonly brandPartners: BrandPartner[] = [
     {
